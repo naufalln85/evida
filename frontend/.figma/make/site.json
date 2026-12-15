@@ -1,0 +1,10 @@
+{
+  "description": "Analyze stocks and market flows with real-time charts, order book data, AI-driven scenarios, and risk tracking for informed investment decisions.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

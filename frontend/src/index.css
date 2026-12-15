@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --color-ink: #030b1e;
+  --color-panel: #0a1f4a;
+  --color-surface: #08142e;
+  --color-edge: #1d4a9c;
+  --color-bull: #10b981;
+  --color-bear: #ef4444;
+  --color-cyan: #38a8ff;
+  --color-amber: #f59e0b;
+}
+
+/* Mode terang: membalik skala warna netral agar semua utilitas ikut berubah */
+html.light {
+  --color-ink: #eaf1fb;
+  --color-panel: #ffffff;
+  --color-surface: #ffffff;
+  --color-edge: #b6c8e6;
+  --color-cyan: #0a6fd6;
+  --color-bull: #059669;
+  --color-bear: #dc2626;
+  --color-amber: #b45309;
+  --color-white: #0a1633;
+  --color-slate-100: #0f172a;
+  --color-slate-200: #0f172a;
+  --color-slate-300: #1e293b;
+  --color-slate-400: #475569;
+  --color-slate-500: #5b6b83;
+  --color-slate-600: #8a98ad;
+  --glass-a: rgba(255,255,255,.88);
+  --glass-b: rgba(240,246,255,.7);
+  --glow: rgba(10,111,214,.14);
+  --bg-a: #f4f8ff; --bg-b: #dfeafb;
+}
+:root { --glass-a: rgba(10,31,74,.72); --glass-b: rgba(6,20,50,.5); --glow: rgba(56,168,255,.28); --bg-a: #04122d; --bg-b: #020817; }
+
+@layer base {
+  html, body { background: var(--bg-b); color: var(--color-slate-300); font-family: var(--font-sans); transition: background .3s, color .3s; }
+  body { background: radial-gradient(ellipse at 50% -10%, var(--bg-a), var(--bg-b) 70%) fixed; }
+  body { overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+}
+
+@layer components {
+  .glass {
+    position: relative;
+    background: linear-gradient(160deg, var(--glass-a), var(--glass-b));
+    border: 1px solid var(--color-edge);
+    border-radius: 12px;
+    backdrop-filter: blur(14px);
+    box-shadow: inset 0 1px 0 rgba(125,180,255,.12), 0 0 28px -8px var(--glow);
+  }
+  .label { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-slate-500); font-weight: 600; }
+  .grid-bg {
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--color-edge) 30%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--color-edge) 30%, transparent) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 80%);
+  }
+}
+
+@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+@keyframes ticker { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+@keyframes pulse-dot { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
+
+/* Sudut HUD ala panel biru */
+@layer components {
+  .glass::before, .glass::after { content: ''; position: absolute; width: 12px; height: 12px; pointer-events: none; border-color: var(--color-cyan); opacity: .8; }
+  .glass::before { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 12px; }
+  .glass::after { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 12px; }
+  .btn-main { background: var(--color-bull); color: #03140d; font-weight: 600; border-radius: 9999px; }
+  .btn-main:hover { filter: brightness(1.1); }
+}
