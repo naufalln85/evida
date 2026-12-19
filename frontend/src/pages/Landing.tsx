@@ -81,6 +81,17 @@ export default function Landing() {
         ))}
       </div>
       <div className="mt-4 text-center font-mono text-[10px] text-slate-600">{STOCKS.length} saham dipantau · data simulasi, bukan nasihat investasi</div>
+
+      <footer className="mt-10 border-t border-edge/60 pt-6 pb-4 text-center">
+        <div className="label text-slate-500">by</div>
+        <div className="mt-2 flex flex-col items-center justify-center gap-1 text-sm font-medium text-slate-300 sm:flex-row sm:flex-wrap sm:gap-x-4">
+          <span>Muhammad Fakhri Rizal Ramdhani</span>
+          <span className="hidden text-slate-600 sm:inline">·</span>
+          <span>Naufal Maulana Hasan</span>
+          <span className="hidden text-slate-600 sm:inline">·</span>
+          <span>Wikky Fawwaz Al Maki</span>
+        </div>
+      </footer>
     </div>
   )
 }
